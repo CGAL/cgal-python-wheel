@@ -21,4 +21,4 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           push: true
-          tags: cgal/python-wheel:manylinux2014
+          tags: cgal/python-wheel:manylinux_2_28
