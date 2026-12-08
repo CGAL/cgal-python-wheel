@@ -8,8 +8,8 @@ It requires two user mounted volume containing the CGAL tree to be used, `/cgal`
 Example Usage:
 
     # Build or pull the image
-    docker build -t cgal/python-wheel:manylinux2014 .
+    docker build -t cgal/python-wheel:manylinux_2_28 .
     docker run --rm -t -v /path/to/cgal:/cgal -v /path/to/bindings:/cgal-bindings \
-               cgal/python-wheel:manylinux2014
+               cgal/python-wheel:manylinux_2_28
 
 

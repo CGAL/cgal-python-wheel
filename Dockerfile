@@ -1,21 +1,23 @@
-FROM quay.io/pypa/manylinux2014_x86_64:latest
+FROM quay.io/pypa/manylinux_2_28_x86_64:latest
 
-RUN yum -y update; yum clean all
-RUN yum -y install epel-release.noarch; yum clean all
-RUN yum -y update; yum -y install \
+RUN dnf -y install epel-release && dnf config-manager --set-enabled powertools && \
+    dnf -y install \
     curl \
-    eigen3-devel.noarch \
+    eigen3-devel \
     metis-devel \
-    gmp-devel.x86_64 \
-    mpfr-devel.x86_64 \
+    gmp-devel \
+    mpfr-devel \
     tar \
-    python3-devel.x86_64 \
-    swig3.x86_64 \
-    zlib-devel.x86_64; yum clean all
+    unzip \
+    python3-devel \
+    swig \
+    zlib-devel && dnf clean all
 
-RUN curl -s -SL "https://github.com/oneapi-src/oneTBB/releases/download/2019_U9/tbb2019_20191006oss_lin.tgz"   | tar xz && \
-    cd tbb2019_20191006oss && cp -r include/tbb /usr/include && cp lib/intel64/gcc4.8/* /usr/lib64 && \
-    rm -rf tbb2019_20191006oss
+# CGAL requires oneTBB (oneapi::tbb)
+RUN curl -s -SL "https://github.com/uxlfoundation/oneTBB/releases/download/v2022.2.0/oneapi-tbb-2022.2.0-lin.tgz" | tar xz -C /tmp && \
+    cp -r /tmp/oneapi-tbb-2022.2.0/include/* /usr/include/ && \
+    cp -P /tmp/oneapi-tbb-2022.2.0/lib/intel64/gcc4.8/* /usr/lib64/ && \
+    rm -rf /tmp/oneapi-tbb-2022.2.0
 
 RUN cd /tmp && curl -s -SL "https://github.com/CGAL/LAStools/archive/master.zip" -o laslib.zip && unzip laslib.zip && \
     cd LAStools-master && \
